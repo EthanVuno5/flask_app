@@ -1,0 +1,16 @@
+{% extends "base.html" %} {% block content %}
+<div
+  style="
+    width: 200px;
+    height: 100%;
+    background-color: red;
+    color: white;
+    text-align: center;
+  "
+>
+  <h1>This is news page</h1>
+  {% for info in news %}
+  <li>{{info}}</li>
+  {% endfor %}
+</div>
+{% endblock %}

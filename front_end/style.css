@@ -1,0 +1,245 @@
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --text: #18212f;
+  --text-muted: #526075;
+  --border: #cbd5e1;
+  --border-input: #767676;
+  --primary: #0b57d0;
+  --primary-hover: #0842a0;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --focus-ring: #0b57d0;
+  --radius: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.todo-app {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 1.75rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.app-header {
+  margin-block-end: 1.5rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.todo-count {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Form layout and accessible sizing */
+.todo-form {
+  margin-block-end: 1.5rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-group label {
+  font-weight: 600;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1.5px solid var(--border-input);
+  border-radius: 8px;
+}
+
+/* Only show invalid border after user interacts */
+input[type="text"]:user-invalid {
+  border-color: var(--danger);
+}
+
+button {
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+:is(input, button):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Todo list */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.todo-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.todo-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.todo-title {
+  overflow-wrap: anywhere;
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.btn-secondary {
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--border-input);
+}
+
+.btn-secondary:hover {
+  background-color: #eef2f7;
+}
+
+.btn-danger {
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  color: #ffffff;
+  background-color: var(--danger);
+}
+
+.btn-danger:hover {
+  background-color: var(--danger-hover);
+}
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+}
+
+.empty-state {
+  margin: 0.5rem 0 0;
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+.status-message {
+  margin: 1rem 0 0;
+  min-height: 1.5em;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.status-message.is-error {
+  color: var(--danger);
+}
+
+@media (max-width: 480px) {
+  .todo-app {
+    padding: 1.25rem;
+  }
+
+  .todo-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .todo-actions {
+    justify-content: flex-end;
+  }
+}

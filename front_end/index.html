@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="todo-app">
+    <header class="app-header">
+      <h1>Todo List</h1>
+      <p id="todo-count" class="todo-count">0 tasks remaining</p>
+    </header>
+
+    <!-- Create (C in CRUD): future POST /api/todos -->
+    <form id="todo-form" class="todo-form">
+      <div class="field-group">
+        <label for="todo-input">New task</label>
+        <div class="input-row">
+          <input
+            id="todo-input"
+            name="title"
+            type="text"
+            maxlength="120"
+            required
+            autocomplete="off"
+            placeholder="e.g., Connect to Flask API"
+            enterkeyhint="done"
+          >
+          <button id="add-btn" type="submit">Add</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Read, Update, Delete (R, U, D in CRUD) -->
+    <section aria-label="Tasks">
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-state" class="empty-state">
+        No tasks yet. Add one above to get started.
+      </p>
+    </section>
+
+    <!-- Live region for screen-reader and status announcements -->
+    <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
